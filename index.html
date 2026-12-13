@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Библиотека №67</title>
+<link rel="icon" href="img/logo.svg">
+<meta name="claude:search" content="Сайт коворкинга-библиотеки «Библиотека №67»: интерактивная схема зала, бронирование стола, компьютера, ноутбука или переговорной. Есть регистрация, вход и админ-панель. Светлый минималистичный интерфейс с крупной типографикой.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header><a href="#" aria-label="Библиотека №67, на главную" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><img src="img/logo.svg" alt="" width="40" height="40">Библиотека №67</a><nav class="row"><a class="pill" href="#home">Схема</a><a class="pill" href="#admin" id="adminLink" hidden>Админ-панель</a><a class="pill dark" href="#login" id="loginLink">Войти</a><a class="pill" href="#cabinet" id="cabLink" hidden>Личный кабинет</a><button class="pill" id="logout" hidden></button></nav></header>
+<section id="home">
+<div class="hero"><img src="img/hero.jpg" alt="Люди работают за общими столами в светлом коворкинге"><div><h1>Коворкинг среди книг. <b>Забронируйте стол, компьютер, ноутбук или переговорную.</b></h1><a class="pill dark" href="#plan">Выбрать место</a></div></div>
+
+<h2 id="plan">Схема этажей</h2>
+<div class="row">
+<label>Дата<input type="date" id="date"></label>
+<label>Начало<select id="start"></select></label>
+</div>
+<div class="row" id="filters"></div>
+<div class="work">
+<div>
+<div class="scroll"><div class="plan" id="map"></div></div>
+<p class="legend">Белые места свободны, штрихованные заняты, чёрное выбрано.</p>
+</div>
+<aside aria-live="polite"><h3 id="name"></h3><p id="info"></p><div class="row" style="margin:0"><label style="background:#fff">Длительность<select id="dur"></select></label></div><button class="pill dark" id="book">Забронировать</button></aside>
+</div>
+
+
+</section>
+<section id="auth" class="auth" hidden>
+<h2 id="authTitle">Вход</h2>
+<input class="field" id="login" placeholder="Логин" aria-label="Логин" autocomplete="username">
+<input class="field" id="pass" type="password" placeholder="Пароль" aria-label="Пароль" autocomplete="current-password">
+<input class="field" id="pass2" type="password" placeholder="Повторите пароль" aria-label="Повторите пароль" autocomplete="new-password" hidden>
+<p id="msg" role="alert"></p>
+<div class="row"><button class="pill dark" id="enter">Войти</button><button class="pill" id="mode">Создать аккаунт</button></div>
+</section>
+<section id="cab" hidden><h2 id="hello"></h2><p id="sum"></p><div id="groups"></div>
+<div id="pwBox" class="auth" style="margin:0"><h2>Сменить пароль</h2><input class="field" type="password" id="old" placeholder="Текущий пароль" aria-label="Текущий пароль"><input class="field" type="password" id="neu" placeholder="Новый пароль" aria-label="Новый пароль"><p id="pwMsg" role="status"></p><button class="pill dark" id="pwSave">Сохранить пароль</button></div></section>
+<section id="pay" class="auth" hidden><h2 id="payTitle"></h2><ul id="bill"></ul><div id="payForm"><div class="row"><label>Способ<select id="method"><option value="4242">Тестовая карта •• 4242</option><option value="0002">Тестовая карта •• 0002 (отказ банка)</option><option value="СБП">СБП, тестовый платёж</option></select></label></div><p id="timer"></p><button class="pill dark" id="payBtn"></button><p id="payMsg" role="alert"></p></div><a class="pill" href="#cabinet">В личный кабинет</a></section>
+<section id="admin" hidden>
+<h2>Админ-панель</h2>
+<p id="stats"></p>
+<h2>Все брони</h2><ul id="allList"></ul>
+<h2>Закрыть место на ремонт</h2><div class="row"><label>Место<select id="place"></select></label><button class="pill dark" id="block">Закрыть или открыть</button></div><ul id="blockList"></ul>
+<h2>Пользователи</h2><ul id="userList"></ul>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
